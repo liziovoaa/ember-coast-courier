@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember Coast Courier</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#1b2a4a;font-family:Georgia,'Times New Roman',serif}
+  #game{display:block;width:100vw;height:100vh}
+  #overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+  .card{pointer-events:auto;text-align:center;color:#fff7e8;background:linear-gradient(160deg,rgba(20,32,64,.82),rgba(74,36,54,.78));
+    border:1px solid rgba(255,214,150,.55);border-radius:22px;padding:34px 52px 30px;box-shadow:0 24px 70px rgba(0,0,0,.45);backdrop-filter:blur(6px);max-width:min(640px,88vw)}
+  .kicker{letter-spacing:.42em;font-size:12px;color:#ffd696;text-transform:uppercase}
+  h1{margin:8px 0 4px;font-size:52px;font-weight:400;letter-spacing:.02em;text-shadow:0 3px 18px rgba(0,0,0,.4)}
+  .sub{font-style:italic;color:#ffe3ba;font-size:17px;margin-bottom:18px}
+  .rules{font-family:system-ui,sans-serif;font-size:14.5px;line-height:1.65;color:#fdf3df}
+  .rules b{color:#ffd696}
+  button{margin-top:20px;font-family:system-ui,sans-serif;font-size:17px;font-weight:700;letter-spacing:.06em;color:#3a1f14;
+    background:linear-gradient(180deg,#ffd98a,#f5a94b);border:none;border-radius:999px;padding:13px 42px;cursor:pointer;
+    box-shadow:0 8px 24px rgba(245,169,75,.45)}
+  button:hover{filter:brightness(1.07)}
+  .hidden{display:none!important}
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="overlay">
+  <div class="card" id="menuCard">
+    <div class="kicker">Dawn mail route · Est. 1962</div>
+    <h1>Ember Coast Courier</h1>
+    <div class="sub">Eight golden rings over the archipelago, then bring her home to the strip.</div>
+    <div class="rules">
+      <b>← →</b> or <b>A D</b> bank &nbsp;·&nbsp; <b>↑ ↓</b> climb / dive &nbsp;·&nbsp; <b>W S</b> throttle<br>
+      <b>Shift</b> boost &nbsp;·&nbsp; <b>Space</b> air-brake &nbsp;·&nbsp; <b>P</b> pause &nbsp;·&nbsp; drag mouse to steer<br>
+      Thread every ring, mind the stall, and land gently on the runway.
+    </div>
+    <button id="startBtn">TAKE OFF</button>
+  </div>
+  <div class="card hidden" id="endCard">
+    <div class="kicker" id="endKicker">Route complete</div>
+    <h1 id="endTitle">Delivered</h1>
+    <div class="sub" id="endSub"></div>
+    <div class="rules" id="endStats"></div>
+    <button id="againBtn">FLY AGAIN</button>
+  </div>
+</div>
+<script src="src/boot.js"></script>
+<script src="src/world.js"></script>
+<script src="src/state.js"></script>
+<script src="src/physics.js"></script>
+<script src="src/render-world.js"></script>
+<script src="src/render-objects.js"></script>
+<script src="src/render-plane.js"></script>
+<script src="src/hud.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
